@@ -4,7 +4,7 @@ import 'package:stocka/core/theme/app_colors.dart';
 
 enum StockStatusTone { healthy, warning, critical, neutral }
 
-/// Pill badge communicating stock health or metadata cleanly.
+/// Pill badge communicating stock health harmonized with brown & cream themes.
 class StatusBadge extends StatelessWidget {
   const StatusBadge({
     super.key,
@@ -22,35 +22,39 @@ class StatusBadge extends StatelessWidget {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final colorScheme = Theme.of(context).colorScheme;
 
-    final (bg, fg) = switch (tone) {
+    final (bg, fg, defaultIcon) = switch (tone) {
       StockStatusTone.healthy => (
           isDark
               ? AppColors.inStockContainerDark
               : AppColors.inStockContainerLight,
-          isDark ? const Color(0xFF86EFAC) : AppColors.inStock,
+          isDark ? AppColors.inStockTextDark : AppColors.inStock,
+          Icons.check_circle_rounded,
         ),
       StockStatusTone.warning => (
           isDark
               ? AppColors.lowStockContainerDark
               : AppColors.lowStockContainerLight,
-          isDark ? const Color(0xFFFCD34D) : AppColors.lowStock,
+          isDark ? AppColors.lowStockTextDark : AppColors.lowStock,
+          Icons.timelapse_rounded,
         ),
       StockStatusTone.critical => (
           isDark
               ? AppColors.outOfStockContainerDark
               : AppColors.outOfStockContainerLight,
-          isDark ? const Color(0xFFFCA5A5) : AppColors.outOfStock,
+          isDark ? AppColors.outOfStockTextDark : AppColors.outOfStock,
+          Icons.error_rounded,
         ),
       StockStatusTone.neutral => (
           colorScheme.surfaceContainerHighest,
           colorScheme.onSurfaceVariant,
+          Icons.label_outline_rounded,
         ),
     };
 
     return Container(
       padding: const EdgeInsets.symmetric(
         horizontal: AppConstants.spaceXS + 2,
-        vertical: AppConstants.spaceXXS,
+        vertical: 5,
       ),
       decoration: BoxDecoration(
         color: bg,
@@ -59,10 +63,8 @@ class StatusBadge extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          if (icon != null) ...[
-            Icon(icon, size: 12, color: fg),
-            const SizedBox(width: 4),
-          ],
+          Icon(icon ?? defaultIcon, size: 12, color: fg),
+          const SizedBox(width: 4),
           Text(
             label,
             style: Theme.of(context).textTheme.labelSmall?.copyWith(color: fg),

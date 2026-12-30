@@ -1,34 +1,47 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Semantic color tokens for Stocka's Material 3 light and dark themes.
+/// Premium Espresso Brown & Warm Cream color tokens for Stocka's Material 3 themes.
 abstract final class AppColors {
-  // Brand seed (deep teal-emerald for clarity and inventory trust)
-  static const Color seed = Color(0xFF0F766E);
-  static const Color brandAccent = Color(0xFF14B8A6);
-  static const Color brandDeep = Color(0xFF115E59);
+  // Signature Espresso & Caramel Brand Palette
+  static const Color espresso = Color(0xFF5C3A21);
+  static const Color darkRoast = Color(0xFF3A2213);
+  static const Color roastDeepest = Color(0xFF23140B);
+  static const Color caramel = Color(0xFFB07B4B);
+  static const Color caramelLight = Color(0xFFD8A878);
+  static const Color bronze = Color(0xFF8C5E3C);
+  static const Color latte = Color(0xFFC8A98B);
 
-  // Light semantic surfaces & borders
-  static const Color lightBackground = Color(0xFFF4F7F6);
-  static const Color lightSurface = Color(0xFFFFFFFF);
-  static const Color lightSurfaceAlt = Color(0xFFECF2F1);
-  static const Color lightBorder = Color(0xFFD5E1DF);
+  // Light Mode: Warm Cream & Soft Ivory
+  static const Color lightBackground = Color(0xFFF8F3EC);
+  static const Color lightSurface = Color(0xFFFFFDF9);
+  static const Color lightSurfaceAlt = Color(0xFFF1E8DB);
+  static const Color lightBorder = Color(0xFFE2D4C0);
+  static const Color lightTextPrimary = Color(0xFF2B1B12);
+  static const Color lightTextMuted = Color(0xFF7A6352);
+  static const Color lightShadow = Color(0x183B2314);
 
-  // Dark semantic surfaces & borders
-  static const Color darkBackground = Color(0xFF0B1413);
-  static const Color darkSurface = Color(0xFF121F1D);
-  static const Color darkSurfaceAlt = Color(0xFF1A2B29);
-  static const Color darkBorder = Color(0xFF28403D);
+  // Dark Mode: Rich Roast & Soft Cream Ink
+  static const Color darkBackground = Color(0xFF18110C);
+  static const Color darkSurface = Color(0xFF231912);
+  static const Color darkSurfaceAlt = Color(0xFF2E2118);
+  static const Color darkBorder = Color(0xFF453326);
+  static const Color darkTextPrimary = Color(0xFFF7EFE4);
+  static const Color darkTextMuted = Color(0xFFBDA995);
+  static const Color darkShadow = Color(0x45000000);
 
-  // Stock health semantic status colors
-  static const Color inStock = Color(0xFF15803D);
-  static const Color inStockContainerLight = Color(0xFFDCFCE7);
-  static const Color inStockContainerDark = Color(0xFF143522);
+  // Stock Health Status Colors (harmonized with brown & cream)
+  static const Color inStock = Color(0xFF2F6F4E);
+  static const Color inStockContainerLight = Color(0xFFE1F0E7);
+  static const Color inStockContainerDark = Color(0xFF1B3527);
+  static const Color inStockTextDark = Color(0xFF93D9B2);
 
-  static const Color lowStock = Color(0xFFB45309);
-  static const Color lowStockContainerLight = Color(0xFFFEF3C7);
-  static const Color lowStockContainerDark = Color(0xFF3A280C);
+  static const Color lowStock = Color(0xFFB5671B);
+  static const Color lowStockContainerLight = Color(0xFFFBEAD5);
+  static const Color lowStockContainerDark = Color(0xFF3E2712);
+  static const Color lowStockTextDark = Color(0xFFF6C28B);
 
-  static const Color outOfStock = Color(0xFFB91C1C);
-  static const Color outOfStockContainerLight = Color(0xFFFEE2E2);
-  static const Color outOfStockContainerDark = Color(0xFF3E1818);
+  static const Color outOfStock = Color(0xFFA33228);
+  static const Color outOfStockContainerLight = Color(0xFFF8DFDC);
+  static const Color outOfStockContainerDark = Color(0xFF401B18);
+  static const Color outOfStockTextDark = Color(0xFFF3A79F);
 }

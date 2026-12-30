@@ -1,10 +1,11 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:stocka/core/constants/app_assets.dart';
 import 'package:stocka/core/constants/app_constants.dart';
 import 'package:stocka/core/widgets/app_card.dart';
 import 'package:stocka/core/widgets/status_badge.dart';
 import 'package:stocka/features/inventory/domain/entities/stock_item.dart';
 
-/// Compact alert tile for items that are low or out of stock.
+/// Rounded alert tile displaying a product thumbnail, status pill, and quick restock.
 class LowStockAlertTile extends StatelessWidget {
   const LowStockAlertTile({
     super.key,
@@ -25,11 +26,30 @@ class LowStockAlertTile extends StatelessWidget {
     return AppCard(
       onTap: onTap,
       padding: const EdgeInsets.symmetric(
-        horizontal: AppConstants.spaceMD,
+        horizontal: AppConstants.spaceSM,
         vertical: AppConstants.spaceSM,
       ),
       child: Row(
         children: [
+          ClipRRect(
+            borderRadius: BorderRadius.circular(AppConstants.radiusSM),
+            child: Image.asset(
+              AppAssets.forCategory(item.category),
+              width: 48,
+              height: 48,
+              fit: BoxFit.cover,
+              errorBuilder: (_, _, _) => Container(
+                width: 48,
+                height: 48,
+                color: theme.colorScheme.primaryContainer,
+                child: Icon(
+                  Icons.inventory_2_rounded,
+                  color: theme.colorScheme.primary,
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(width: AppConstants.spaceSM),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -55,11 +75,12 @@ class LowStockAlertTile extends StatelessWidget {
             label: isCritical ? 'Out' : 'Low',
             tone: isCritical ? StockStatusTone.critical : StockStatusTone.warning,
           ),
-          const SizedBox(width: AppConstants.spaceXS),
+          const SizedBox(width: 2),
           IconButton(
             tooltip: 'Quick restock +10',
             onPressed: onRestock,
-            icon: const Icon(Icons.add_circle_outline_rounded),
+            color: theme.colorScheme.primary,
+            icon: const Icon(Icons.add_circle_rounded),
           ),
         ],
       ),

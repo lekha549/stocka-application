@@ -2,7 +2,11 @@
 abstract final class AppConstants {
   // App identity
   static const String appName = 'Stocka';
-  static const String appVersion = '1.0.0';
+  static const String appVersion = '1.1.0';
+
+  // Typography families bundled in assets/fonts/
+  static const String displayFont = 'PlayfairDisplay';
+  static const String bodyFont = 'PlusJakartaSans';
 
   // Material 3 window size breakpoints (logical pixels)
   static const double compactBreakpoint = 600;
@@ -18,15 +22,16 @@ abstract final class AppConstants {
   static const double spaceXL = 32;
   static const double spaceXXL = 48;
 
-  // Border radii
-  static const double radiusSM = 8;
-  static const double radiusMD = 12;
-  static const double radiusLG = 16;
-  static const double radiusXL = 24;
+  // Generous rounded corners for Stocka's luxury brown & cream UI
+  static const double radiusSM = 12;
+  static const double radiusMD = 16;
+  static const double radiusLG = 22;
+  static const double radiusXL = 28;
 
-  // Durations
-  static const Duration fastAnimation = Duration(milliseconds: 180);
-  static const Duration mediumAnimation = Duration(milliseconds: 280);
+  // Animation curves & durations
+  static const Duration fastAnimation = Duration(milliseconds: 200);
+  static const Duration mediumAnimation = Duration(milliseconds: 360);
+  static const Duration slowAnimation = Duration(milliseconds: 520);
 
   // Inventory defaults
   static const int defaultLowStockThreshold = 10;

@@ -19,10 +19,12 @@ void main() {
 
     await tester.tap(find.text('Inventory'));
     await tester.pumpAndSettle();
+    expect(find.text('Curated Stock'), findsOneWidget);
     expect(find.text('Wireless Barcode Scanner'), findsOneWidget);
 
     await tester.tap(find.text('Settings'));
     await tester.pumpAndSettle();
+    expect(find.text('Personalize Stocka'), findsOneWidget);
     expect(find.text('Theme Mode'), findsOneWidget);
     expect(find.text('Currency Symbol'), findsOneWidget);
   });

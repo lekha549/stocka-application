@@ -1,10 +1,11 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:stocka/core/constants/app_constants.dart';
 import 'package:stocka/core/constants/app_strings.dart';
 import 'package:stocka/core/di/service_locator.dart';
 import 'package:stocka/core/routing/app_router.dart';
 import 'package:stocka/core/theme/app_theme.dart';
 
-/// Root Material 3 application widget for Stocka.
+/// Root Material 3 application widget for Stocka with smooth theme transitions.
 class StockaApp extends StatefulWidget {
   const StockaApp({super.key, this.dependencies});
 
@@ -45,6 +46,8 @@ class _StockaAppState extends State<StockaApp> {
           theme: AppTheme.light,
           darkTheme: AppTheme.dark,
           themeMode: _dependencies.settingsController.themeMode,
+          themeAnimationDuration: AppConstants.mediumAnimation,
+          themeAnimationCurve: Curves.easeInOutCubic,
           home: StockaHomeShell(dependencies: _dependencies),
         );
       },

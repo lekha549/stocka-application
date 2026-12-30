@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:stocka/core/constants/app_constants.dart';
 import 'package:stocka/core/widgets/app_card.dart';
 
-/// Compact KPI stat card for dashboards and summary grids.
+/// Rounded KPI stat card with tinted icon badge and animated numeric value.
 class MetricStatCard extends StatelessWidget {
   const MetricStatCard({
     super.key,
@@ -36,19 +36,19 @@ class MetricStatCard extends StatelessWidget {
           Row(
             children: [
               Container(
-                padding: const EdgeInsets.all(AppConstants.spaceXS),
+                padding: const EdgeInsets.all(AppConstants.spaceXS + 1),
                 decoration: BoxDecoration(
-                  color: effectiveAccent.withValues(alpha: 0.12),
-                  borderRadius: BorderRadius.circular(AppConstants.radiusSM + 2),
+                  color: effectiveAccent.withValues(alpha: 0.14),
+                  borderRadius: BorderRadius.circular(AppConstants.radiusSM),
                 ),
-                child: Icon(icon, size: 20, color: effectiveAccent),
+                child: Icon(icon, size: 19, color: effectiveAccent),
               ),
               const SizedBox(width: AppConstants.spaceXS),
               Expanded(
                 child: Text(
                   label,
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    fontWeight: FontWeight.w600,
+                  style: theme.textTheme.labelMedium?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
                   ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -58,12 +58,26 @@ class MetricStatCard extends StatelessWidget {
           ),
           const SizedBox(height: AppConstants.spaceXS),
           Flexible(
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              alignment: Alignment.centerLeft,
-              child: Text(
-                value,
-                style: theme.textTheme.headlineMedium,
+            child: AnimatedSwitcher(
+              duration: AppConstants.fastAnimation,
+              transitionBuilder: (child, animation) => FadeTransition(
+                opacity: animation,
+                child: SlideTransition(
+                  position: Tween<Offset>(
+                    begin: const Offset(0, 0.2),
+                    end: Offset.zero,
+                  ).animate(animation),
+                  child: child,
+                ),
+              ),
+              child: FittedBox(
+                key: ValueKey<String>(value),
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  value,
+                  style: theme.textTheme.headlineMedium,
+                ),
               ),
             ),
           ),

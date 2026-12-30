@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:stocka/core/constants/app_constants.dart';
+import 'package:stocka/core/theme/app_colors.dart';
 
-/// Reusable search bar with leading icon and clear action.
+/// Soft rounded Material 3 search bar with subtle warm elevation.
 class AppSearchBar extends StatefulWidget {
   const AppSearchBar({
     super.key,
@@ -40,23 +42,53 @@ class _AppSearchBarState extends State<AppSearchBar> {
 
   @override
   Widget build(BuildContext context) {
-    return TextField(
-      controller: _controller,
-      onChanged: (value) {
-        widget.onChanged(value);
-        setState(() {});
-      },
-      textInputAction: TextInputAction.search,
-      decoration: InputDecoration(
-        hintText: widget.hintText,
-        prefixIcon: const Icon(Icons.search_rounded),
-        suffixIcon: _controller.text.isNotEmpty
-            ? IconButton(
-                tooltip: 'Clear search',
-                onPressed: _clear,
-                icon: const Icon(Icons.close_rounded),
-              )
-            : null,
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final colorScheme = Theme.of(context).colorScheme;
+
+    return Container(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(AppConstants.radiusMD + 4),
+        boxShadow: [
+          BoxShadow(
+            color: isDark ? AppColors.darkShadow : AppColors.lightShadow,
+            blurRadius: 12,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: TextField(
+        controller: _controller,
+        onChanged: (value) {
+          widget.onChanged(value);
+          setState(() {});
+        },
+        textInputAction: TextInputAction.search,
+        decoration: InputDecoration(
+          hintText: widget.hintText,
+          prefixIcon: Icon(
+            Icons.search_rounded,
+            color: colorScheme.primary,
+          ),
+          suffixIcon: _controller.text.isNotEmpty
+              ? IconButton(
+                  tooltip: 'Clear search',
+                  onPressed: _clear,
+                  icon: const Icon(Icons.close_rounded),
+                )
+              : null,
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(AppConstants.radiusMD + 4),
+            borderSide: BorderSide(color: colorScheme.outlineVariant),
+          ),
+          enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(AppConstants.radiusMD + 4),
+            borderSide: BorderSide(color: colorScheme.outlineVariant),
+          ),
+          focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(AppConstants.radiusMD + 4),
+            borderSide: BorderSide(color: colorScheme.primary, width: 1.5),
+          ),
+        ),
       ),
     );
   }

@@ -1,14 +1,18 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:stocka/core/constants/app_assets.dart';
 import 'package:stocka/core/constants/app_constants.dart';
 import 'package:stocka/core/constants/app_strings.dart';
 import 'package:stocka/core/utils/responsive.dart';
+import 'package:stocka/core/widgets/animated_entrance.dart';
 import 'package:stocka/core/widgets/app_button.dart';
+import 'package:stocka/core/widgets/app_card.dart';
 import 'package:stocka/core/widgets/app_text_field.dart';
+import 'package:stocka/core/widgets/screen_header_banner.dart';
 import 'package:stocka/features/inventory/domain/entities/stock_item.dart';
 import 'package:stocka/features/inventory/presentation/controllers/inventory_controller.dart';
 
-/// Responsive form page for creating or updating a [StockItem].
+/// Responsive form page with editorial header banner for adding or editing stock items.
 class AddEditItemPage extends StatefulWidget {
   const AddEditItemPage({
     super.key,
@@ -134,77 +138,111 @@ class _AddEditItemPageState extends State<AddEditItemPage> {
         child: Align(
           alignment: Alignment.topCenter,
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 720),
+            constraints: const BoxConstraints(maxWidth: 740),
             child: Form(
               key: _formKey,
               child: ListView(
                 padding: EdgeInsets.all(context.horizontalPadding),
                 children: [
-                  AppTextField(
-                    label: 'Product Name',
-                    controller: _nameController,
-                    hintText: 'e.g. Wireless Barcode Scanner',
-                    prefixIcon: Icons.inventory_2_outlined,
-                    validator: (value) => (value == null || value.trim().isEmpty)
-                        ? 'Enter a product name.'
-                        : null,
-                  ),
-                  const SizedBox(height: AppConstants.spaceMD),
-                  if (isWide)
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(child: _skuField()),
-                        const SizedBox(width: AppConstants.spaceMD),
-                        Expanded(child: _categoryField()),
-                      ],
-                    )
-                  else ...[
-                    _skuField(),
-                    const SizedBox(height: AppConstants.spaceMD),
-                    _categoryField(),
-                  ],
-                  const SizedBox(height: AppConstants.spaceMD),
-                  if (isWide)
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(child: _quantityField()),
-                        const SizedBox(width: AppConstants.spaceMD),
-                        Expanded(child: _priceField()),
-                        const SizedBox(width: AppConstants.spaceMD),
-                        Expanded(child: _thresholdField()),
-                      ],
-                    )
-                  else ...[
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(child: _quantityField()),
-                        const SizedBox(width: AppConstants.spaceSM),
-                        Expanded(child: _thresholdField()),
-                      ],
+                  AnimatedEntrance(
+                    child: ScreenHeaderBanner(
+                      imageAsset: _isEditing
+                          ? AppAssets.forCategory(
+                              widget.existingItem!.category,
+                            )
+                          : AppAssets.addItemBanner,
+                      badgeLabel: _isEditing ? 'EDIT SKU' : 'NEW SKU',
+                      badgeIcon: _isEditing
+                          ? Icons.edit_rounded
+                          : Icons.add_box_rounded,
+                      title: _isEditing
+                          ? 'Refine Product Details'
+                          : 'Catalog New Stock',
+                      subtitle: _isEditing
+                          ? 'Keep quantities, pricing, and supplier records accurate.'
+                          : 'Add a product to start monitoring value and restock levels.',
+                      height: 146,
                     ),
-                    const SizedBox(height: AppConstants.spaceMD),
-                    _priceField(),
-                  ],
-                  const SizedBox(height: AppConstants.spaceMD),
-                  AppTextField(
-                    label: 'Supplier',
-                    controller: _supplierController,
-                    hintText: 'e.g. Apex Tech Supplies',
-                    prefixIcon: Icons.local_shipping_outlined,
-                    validator: (value) => (value == null || value.trim().isEmpty)
-                        ? 'Enter a supplier name.'
-                        : null,
                   ),
                   const SizedBox(height: AppConstants.spaceMD),
-                  AppTextField(
-                    label: 'Notes (Optional)',
-                    controller: _notesController,
-                    hintText: 'Specifications, storage aisle, or reorder notes...',
-                    maxLines: 3,
-                    textInputAction: TextInputAction.done,
+                  AnimatedEntrance(
+                    delay: const Duration(milliseconds: 80),
+                    child: AppCard(
+                      padding: const EdgeInsets.all(AppConstants.spaceLG),
+                      child: Column(
+                        children: [
+                          AppTextField(
+                            label: 'Product Name',
+                            controller: _nameController,
+                            hintText: 'e.g. Wireless Barcode Scanner',
+                            prefixIcon: Icons.inventory_2_rounded,
+                            validator: (value) =>
+                                (value == null || value.trim().isEmpty)
+                                    ? 'Enter a product name.'
+                                    : null,
+                          ),
+                          const SizedBox(height: AppConstants.spaceMD),
+                          if (isWide)
+                            Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Expanded(child: _skuField()),
+                                const SizedBox(width: AppConstants.spaceMD),
+                                Expanded(child: _categoryField()),
+                              ],
+                            )
+                          else ...[
+                            _skuField(),
+                            const SizedBox(height: AppConstants.spaceMD),
+                            _categoryField(),
+                          ],
+                          const SizedBox(height: AppConstants.spaceMD),
+                          if (isWide)
+                            Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Expanded(child: _quantityField()),
+                                const SizedBox(width: AppConstants.spaceMD),
+                                Expanded(child: _priceField()),
+                                const SizedBox(width: AppConstants.spaceMD),
+                                Expanded(child: _thresholdField()),
+                              ],
+                            )
+                          else ...[
+                            Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Expanded(child: _quantityField()),
+                                const SizedBox(width: AppConstants.spaceSM),
+                                Expanded(child: _thresholdField()),
+                              ],
+                            ),
+                            const SizedBox(height: AppConstants.spaceMD),
+                            _priceField(),
+                          ],
+                          const SizedBox(height: AppConstants.spaceMD),
+                          AppTextField(
+                            label: 'Supplier',
+                            controller: _supplierController,
+                            hintText: 'e.g. Apex Tech Supplies',
+                            prefixIcon: Icons.local_shipping_rounded,
+                            validator: (value) =>
+                                (value == null || value.trim().isEmpty)
+                                    ? 'Enter a supplier name.'
+                                    : null,
+                          ),
+                          const SizedBox(height: AppConstants.spaceMD),
+                          AppTextField(
+                            label: 'Notes (Optional)',
+                            controller: _notesController,
+                            hintText:
+                                'Specifications, storage aisle, or reorder notes...',
+                            maxLines: 3,
+                            textInputAction: TextInputAction.done,
+                          ),
+                        ],
+                      ),
+                    ),
                   ),
                   const SizedBox(height: AppConstants.spaceLG),
                   AppButton(
@@ -236,7 +274,7 @@ class _AddEditItemPageState extends State<AddEditItemPage> {
         label: 'Category',
         controller: _categoryController,
         hintText: 'e.g. Electronics',
-        prefixIcon: Icons.category_outlined,
+        prefixIcon: Icons.category_rounded,
         validator: (value) =>
             (value == null || value.trim().isEmpty) ? 'Enter a category.' : null,
       );

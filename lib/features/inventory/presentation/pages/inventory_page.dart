@@ -1,17 +1,20 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:stocka/core/constants/app_assets.dart';
 import 'package:stocka/core/constants/app_constants.dart';
 import 'package:stocka/core/constants/app_strings.dart';
 import 'package:stocka/core/utils/responsive.dart';
+import 'package:stocka/core/widgets/animated_entrance.dart';
 import 'package:stocka/core/widgets/app_empty_state.dart';
 import 'package:stocka/core/widgets/app_error_view.dart';
 import 'package:stocka/core/widgets/app_loading_indicator.dart';
 import 'package:stocka/core/widgets/app_search_bar.dart';
+import 'package:stocka/core/widgets/screen_header_banner.dart';
 import 'package:stocka/features/inventory/domain/entities/stock_item.dart';
 import 'package:stocka/features/inventory/presentation/controllers/inventory_controller.dart';
 import 'package:stocka/features/inventory/presentation/widgets/category_filter_bar.dart';
 import 'package:stocka/features/inventory/presentation/widgets/stock_item_card.dart';
 
-/// Responsive inventory listing screen with search, category chips, and quick adjustments.
+/// Responsive inventory listing with editorial header, search, chips, and Hero cards.
 class InventoryPage extends StatelessWidget {
   const InventoryPage({
     super.key,
@@ -62,6 +65,18 @@ class InventoryPage extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      AnimatedEntrance(
+                        child: ScreenHeaderBanner(
+                          imageAsset: AppAssets.inventoryBanner,
+                          badgeLabel: 'CATALOG',
+                          badgeIcon: Icons.inventory_2_rounded,
+                          title: 'Curated Stock',
+                          subtitle:
+                              '${controller.totalSkus} SKUs · ${controller.totalUnits} total units ready to track.',
+                          height: 148,
+                        ),
+                      ),
+                      const SizedBox(height: AppConstants.spaceMD),
                       AppSearchBar(
                         hintText: AppStrings.searchHint,
                         initialValue: controller.searchQuery,
@@ -99,14 +114,16 @@ class InventoryPage extends StatelessWidget {
                     hPad,
                     AppConstants.spaceXS,
                     hPad,
-                    96,
+                    104,
                   ),
                   sliver: SliverList.separated(
                     itemCount: items.length,
                     separatorBuilder: (_, _) =>
                         const SizedBox(height: AppConstants.spaceSM),
-                    itemBuilder: (context, index) =>
-                        _buildCard(context, items[index]),
+                    itemBuilder: (context, index) => AnimatedEntrance(
+                      delay: Duration(milliseconds: (index * 45).clamp(0, 260)),
+                      child: _buildCard(context, items[index]),
+                    ),
                   ),
                 )
               else
@@ -115,14 +132,14 @@ class InventoryPage extends StatelessWidget {
                     hPad,
                     AppConstants.spaceXS,
                     hPad,
-                    96,
+                    104,
                   ),
                   sliver: SliverGrid(
                     gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                       crossAxisCount: columns,
                       crossAxisSpacing: AppConstants.spaceSM,
                       mainAxisSpacing: AppConstants.spaceSM,
-                      mainAxisExtent: 168,
+                      mainAxisExtent: 184,
                     ),
                     delegate: SliverChildBuilderDelegate(
                       (context, index) => _buildCard(context, items[index]),

@@ -1,10 +1,11 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:stocka/core/constants/app_assets.dart';
 import 'package:stocka/core/constants/app_constants.dart';
 import 'package:stocka/core/constants/app_strings.dart';
 import 'package:stocka/core/theme/app_colors.dart';
-import 'package:stocka/core/widgets/app_button.dart';
+import 'package:stocka/core/widgets/screen_header_banner.dart';
 
-/// Hero overview banner on the dashboard featuring Stocka's brand gradient.
+/// Editorial brown & cream hero banner for the Stocka dashboard.
 class StockOverviewBanner extends StatelessWidget {
   const StockOverviewBanner({
     super.key,
@@ -19,86 +20,40 @@ class StockOverviewBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
-
-    return Container(
-      padding: const EdgeInsets.all(AppConstants.spaceLG),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(AppConstants.radiusXL),
-        gradient: LinearGradient(
-          colors: isDark
-              ? const [Color(0xFF0F3D39), Color(0xFF0A2422)]
-              : const [AppColors.seed, AppColors.brandDeep],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+    return ScreenHeaderBanner(
+      imageAsset: AppAssets.dashboardHero,
+      badgeLabel: '${AppStrings.appName.toUpperCase()} STUDIO',
+      badgeIcon: Icons.warehouse_rounded,
+      title: AppStrings.welcomeTitle,
+      subtitle: attentionCount > 0
+          ? '$attentionCount ${attentionCount == 1 ? 'item needs' : 'items need'} restock attention today.'
+          : AppStrings.allStockHealthy,
+      height: 204,
+      actions: Wrap(
+        spacing: AppConstants.spaceSM,
+        runSpacing: AppConstants.spaceXS,
         children: [
-          Row(
-            children: [
-              Container(
-                padding: const EdgeInsets.all(AppConstants.spaceXS),
-                decoration: BoxDecoration(
-                  color: Colors.white.withValues(alpha: 0.16),
-                  borderRadius: BorderRadius.circular(AppConstants.radiusSM + 2),
-                ),
-                child: const Icon(
-                  Icons.warehouse_rounded,
-                  color: Colors.white,
-                  size: 20,
-                ),
-              ),
-              const SizedBox(width: AppConstants.spaceXS),
-              Text(
-                AppStrings.appName,
-                style: theme.textTheme.labelLarge?.copyWith(
-                  color: Colors.white.withValues(alpha: 0.9),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: AppConstants.spaceMD),
-          Text(
-            AppStrings.welcomeTitle,
-            style: theme.textTheme.headlineMedium?.copyWith(
-              color: Colors.white,
+          FilledButton.icon(
+            onPressed: onAddItem,
+            style: FilledButton.styleFrom(
+              backgroundColor: AppColors.lightBackground,
+              foregroundColor: AppColors.darkRoast,
+              minimumSize: const Size(0, 44),
             ),
+            icon: const Icon(Icons.add_rounded, size: 18),
+            label: const Text(AppStrings.addNewItem),
           ),
-          const SizedBox(height: AppConstants.spaceXXS),
-          Text(
-            attentionCount > 0
-                ? '$attentionCount ${attentionCount == 1 ? 'item needs' : 'items need'} restock attention.'
-                : AppStrings.allStockHealthy,
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: Colors.white.withValues(alpha: 0.85),
+          OutlinedButton.icon(
+            onPressed: onOpenInventory,
+            style: OutlinedButton.styleFrom(
+              foregroundColor: AppColors.lightSurface,
+              minimumSize: const Size(0, 44),
+              side: BorderSide(
+                color: AppColors.lightSurface.withValues(alpha: 0.55),
+              ),
             ),
-          ),
-          const SizedBox(height: AppConstants.spaceMD),
-          Wrap(
-            spacing: AppConstants.spaceSM,
-            runSpacing: AppConstants.spaceXS,
-            children: [
-              AppButton(
-                label: AppStrings.addNewItem,
-                icon: Icons.add_rounded,
-                variant: AppButtonVariant.tonal,
-                onPressed: onAddItem,
-              ),
-              OutlinedButton.icon(
-                onPressed: onOpenInventory,
-                style: OutlinedButton.styleFrom(
-                  foregroundColor: Colors.white,
-                  side: BorderSide(
-                    color: Colors.white.withValues(alpha: 0.45),
-                  ),
-                ),
-                icon: const Icon(Icons.arrow_forward_rounded, size: 18),
-                label: const Text('Browse Inventory'),
-              ),
-            ],
+            icon: const Icon(Icons.arrow_forward_rounded, size: 18),
+            label: const Text('Browse Inventory'),
           ),
         ],
       ),
